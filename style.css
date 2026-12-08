@@ -2,6 +2,7 @@
 * {
   box-sizing: border-box;
 }
+
 body {
   --primary: #fff;
   --secondary: #050840;
@@ -17,12 +18,18 @@ body {
   font-size: 1rem;
   background: var(--secondary);
 }
-h1, h2, p, a {
+
+h1,
+h2,
+p,
+a {
   color: var(--primary)
 }
+
 li {
   font-size: 2em;
   display: inline-block;
+
   a {
     display: inline-block;
     margin: 0.2em;
@@ -33,7 +40,9 @@ li {
     border-radius: var(--pill);
     font-weight: normal;
     text-decoration: none;
-    &:hover, &:focus {
+
+    &:hover,
+    &:focus {
       color: var(--primary);
       border-color: var(--primary);
     }
@@ -62,25 +71,94 @@ a[href="#design"] {
   0% {
     transform: scale(1, 1) translateY(0);
   }
+
   10% {
     transform: scale(1.1, 0.9) translateY(0);
   }
+
   30% {
     transform: scale(0.9, 1.1) translateY(-5rem) rotate(10deg);
   }
+
   50% {
     transform: scale(1.05, 0.95) translateY(0);
   }
+
   57% {
     transform: scale(1, 1) translateY(-0.5rem) rotate(-2deg);
   }
+
   64% {
     transform: scale(1, 1) translateY(0);
   }
+
   100% {
     transform: scale(1, 1) translateY(0);
   }
 }
 
+@keyframes --shaking {
+  0%, 100% {
+    rotate: 0deg;
+  }
+  25%, 75% {
+    rotate: 25deg;
+  }
+  50% {
+    rotate: -25deg;
+  }
+}
+
+@keyframes --colored {
+  from {
+    background-position: bottom left;
+  }
+  to {
+    background-position: top right;
+  }
+}
+
+@keyframes --rotate {
+  0%, 100% {
+    rotate: 0turn;
+  }
+  50% {
+    rotate: 3turn;
+  }
+}
+
 
 /* Hieronder komen jouw animaties en stijlen */
+a {
+transition: .3s ease;
+
+  &.scaled {
+    scale: 1.1;
+  }
+
+  &.translated {
+    translate: 0 -100%;;
+  }
+
+  &.shake {
+    animation: --shaking .3s;
+  }
+
+  &[href="#sprint-5"] {
+    animation: --colored 1s infinite linear;
+    background-size: 200% 200%;
+    animation-play-state: paused;
+
+    &:focus,.colored {
+      background-image: repeating-linear-gradient(45deg,
+      red 0 5%, white 0 10%
+    );
+      animation-play-state: running;
+      color: black;
+    }
+  }
+
+  &.rotating {
+    animation: --rotate .5s;
+  }
+}
