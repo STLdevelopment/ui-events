@@ -12,11 +12,14 @@ basicButtons.forEach(function(basicBtnFunc) {
     if (basicBtnFunc.getAttribute('href') === '#and') {
       basicBtnFunc.classList.toggle('translated');
     }
-    if (basicBtnFunc.getAttribute('href') === '#development') {
-      basicBtnFunc.classList.toggle('shake');
-    }
     if (basicBtnFunc.getAttribute('href') === '#sprint-5') {
       basicBtnFunc.classList.toggle('colored');
+    }
+  });
+  // Double click events
+  basicBtnFunc.addEventListener('dblclick', function() {
+    if (basicBtnFunc.getAttribute('href') === '#development') {
+      basicBtnFunc.classList.toggle('shake');
     }
   });
   // Mouse over events
